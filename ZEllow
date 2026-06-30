@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skye Real Estate</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#333;
+}
+
+header{
+    background:url("https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600") center/cover;
+    height:90vh;
+    position:relative;
+    color:white;
+}
+
+header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+nav{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+.hero{
+    position:relative;
+    z-index:2;
+    height:80%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:52px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.search{
+    display:flex;
+    background:white;
+    border-radius:50px;
+    overflow:hidden;
+    width:90%;
+    max-width:650px;
+}
+
+.search input{
+    flex:1;
+    padding:18px;
+    border:none;
+    font-size:16px;
+    outline:none;
+}
+
+.search button{
+    background:#006aff;
+    color:white;
+    border:none;
+    padding:18px 30px;
+    cursor:pointer;
+}
+
+section{
+    padding:70px 8%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:#006aff;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.price{
+    color:#006aff;
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+button.view{
+    margin-top:15px;
+    background:#006aff;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    text-align:center;
+}
+
+.feature{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.contact{
+    text-align:center;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:38px;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+.search{
+flex-direction:column;
+border-radius:15px;
+}
+
+.search button{
+width:100%;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+Skye Real Estate
+</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Properties</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<div class="hero">
+
+<h1>Find Your Dream Home</h1>
+
+<p>Search homes across the Philippines.</p>
+
+<div class="search">
+
+<input type="text" placeholder="Enter a city or location">
+
+<button onclick="searchHome()">Search</button>
+
+</div>
+
+</div>
+
+</header>
+
+<section>
+
+<h2>Featured Properties</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800">
+
+<div class="card-content">
+
+<h3>Modern Family Home</h3>
+
+<p>Cebu City</p>
+
+<div class="price">₱5,500,000</div>
+
+<p>3 Beds • 2 Baths • 120 sqm</p>
+
+<button class="view">View Details</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800">
+
+<div class="card-content">
+
+<h3>Luxury Villa</h3>
+
+<p>Makati</p>
+
+<div class="price">₱18,000,000</div>
+
+<p>5 Beds • 4 Baths • 350 sqm</p>
+
+<button class="view">View Details</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800">
+
+<div class="card-content">
+
+<h3>Beach House</h3>
+
+<p>Palawan</p>
+
+<div class="price">₱12,500,000</div>
+
+<p>4 Beds • 3 Baths • 220 sqm</p>
+
+<button class="view">View Details</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Why Choose Us?</h2>
+
+<div class="features">
+
+<div class="feature">
+<h3>Trusted Listings</h3>
+<p>Quality properties from reliable sellers.</p>
+</div>
+
+<div class="feature">
+<h3>Affordable Homes</h3>
+<p>Homes for every budget.</p>
+</div>
+
+<div class="feature">
+<h3>Professional Support</h3>
+<p>We're here to help you every step of the way.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact">
+
+<h2>Contact Us</h2>
+
+<p>Email: contact@skyerealestate.com</p>
+
+<p>Phone: +63 900 123 4567</p>
+
+<p>Location: Philippines</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 Skye Real Estate. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+function searchHome(){
+
+const text=document.querySelector("input").value;
+
+if(text===""){
+alert("Please enter a city or location.");
+}
+else{
+alert("Searching properties in: "+text);
+}
+
+}
+
+</script>
+
+</body>
+</html>
